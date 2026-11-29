@@ -1,9 +1,8 @@
 # Self-serve restaurant onboarding
 
 **Status** · Implemented, locally verified, and browser-accepted on 2026-11-28;
-pushed for review on `feat/self-serve-onboarding` (PR #7); master merge and
-release rollout pending. Final full suites, lint/typecheck, both flag builds,
-and a real fixture signup pass.
+merged to `master` as `86112dc` in PR #7; release rollout pending. Final full
+suites, lint/typecheck, both flag builds, and a real fixture signup pass.
 
 **Baseline** · `master` at `269630a` after staging preflight PR #6. This change
 branches from that commit. Preserve the handoff record. The

@@ -1,7 +1,7 @@
 # PlateFlow — standing handoff (resume here)
 
 **Repo:** `/home/jabir/Projects/plateflow` — default branch `master`
-**Updated:** 2026-11-28 · self-serve onboarding implemented, verified, and pushed for review (PR #7)
+**Updated:** 2026-11-28 · self-serve onboarding implemented, verified, and merged in PR #7; rollout pending
 **Live staging:** API `https://plateflow-staging-api.onrender.com` · web
 `https://plateflow-nu.vercel.app` · Neon branch `staging`
 
@@ -13,7 +13,7 @@
 
 ## 0. Resume here
 
-**Status — self-serve restaurant onboarding implemented, verified, and pushed for review.**
+**Status — self-serve restaurant onboarding implemented, verified, and merged to master.**
 Email-first signup (request → verify → complete) creates the restaurant, first
 OWNER, and session in one transaction; the challenge table stores only a
 SHA-256 digest. The guest UI at `/signup` and `/signup/complete` sits behind the
@@ -34,7 +34,8 @@ production builds with the flag off and on. Real browser acceptance on a
 disposable database filled link A, changed to link B during an in-flight
 completion, confirmed A stayed visible until it failed, then confirmed B replaced
 it with cleared fields; submitting B created the active OWNER and restaurant and
-landed on `/dashboard`. No merge or rollout was performed.
+landed on `/dashboard`. PR #7 merged as `86112dc`; CI, Vercel and Vercel
+Preview Comments passed. No rollout was performed.
 
 **Latest review:** All eight findings from the three review passes are fixed. No
 new actionable findings; the final acceptance run above covers the same-tab
@@ -221,15 +222,15 @@ branches removed across the cleanup and subsequent CI merge).
 No commits lost: every removed tip remains reachable from master. Details in
 gitignored backend/.verify/branch-cleanup-result.json.
 
-**Next action:** Onboarding implementation is committed and pushed on
-`feat/self-serve-onboarding`; PR #7 is ready for CI and merge review. The
+**Next action:** Onboarding is merged to `master` as `86112dc` (PR #7), with
+CI, Vercel and Vercel Preview Comments passing. The
 [self-serve onboarding plan](docs/plans/self-serve-onboarding.md) describes
 preflight, migration, backend flag, controlled-inbox smoke test, frontend
 flag and rebuild. Enabling public signup still needs a verified Resend sender
 for the intended audience and rollout approval. Plan gating, subscriptions,
 and super-admin follow onboarding. Payments are deferred.
 
-**Changed (pushed in PR #7):**
+**Changed (merged in PR #7):**
 
 - `packages/shared/src/schemas/auth.schema.ts`, `types/auth.types.ts`, `index.ts`
 - `backend/prisma/schema.prisma`, `backend/prisma/migrations/20261126190000_owner_signup_challenge/`, `backend/prisma/migrations/20261126200000_owner_signup_multiple_links/`, `backend/prisma/create-restaurant.ts`
